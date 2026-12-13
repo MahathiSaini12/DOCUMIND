@@ -52,7 +52,7 @@ if question_here:
     
     response,new_interaction_id=get_gemini_response(st.session_state.pdf_text,question_here,st.session_state.interaction_id)
     st.session_state.interaction_id=new_interaction_id
-    st.write("Gemini Responding in few sec's ....")
+    st.write("Responding in few sec's ....")
 
     data_received={
     "role":"Assistant",

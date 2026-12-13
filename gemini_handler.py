@@ -61,4 +61,12 @@ def get_gemini_response(pdf_text,question,previous_interaction_id):
         return  total_response_after_streaming,interaction_info["interaction_id"]
 
    except errors.APIError as e:
-        raise RuntimeError(f"Gemini API error: {e}") from e
+    if e.code == 429:
+        raise RuntimeError(
+            "Sorry! The AI service has reached its usage limit. "
+            "Please try again later."
+        ) from e
+
+    raise RuntimeError(
+        "Something went wrong while generating your answer. Please try again."
+    ) from e
