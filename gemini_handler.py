@@ -62,20 +62,3 @@ def get_gemini_response(pdf_text,question,previous_interaction_id):
 
    except errors.APIError as e:
         raise RuntimeError(f"Gemini API error: {e}") from e
-# if __name__ == "__main__":
-#     stream = client.interactions.create(
-#         model=MODEL,
-#         input="What is Python? Answer in one line.",
-#         stream=True,
-#         store=True,
-#     )
-#     for event in stream:
-#         print("EVENT TYPE:", event.event_type)
-#         print("FULL EVENT:", event)
-#         print("-----")
-
-
-
-
-
-
