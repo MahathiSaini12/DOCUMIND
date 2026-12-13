@@ -1,10 +1,14 @@
 import streamlit as st
 from pdf_handler import extracted_text
 from gemini_handler import get_gemini_response
-st.set_page_config(page_icon="📚",page_title="STUDY BUDDY")
+st.set_page_config(page_icon="📚",page_title="DOCUMIND")
 
-st.caption("upload your notes")
-st.title("DOCUMIND")
+
+st.title("✦ DocuMind")
+st.markdown(
+    "**Your Documents. Smarter Answers.**"
+)
+st.caption("AI-powered document assistant")
 
 
 USER_AVATAR = "🧑‍🎓"
