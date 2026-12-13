@@ -6,11 +6,20 @@ from google.genai import errors
 load_dotenv()
 
 # 1. Create Gemini client
-client = genai.Client(
-    api_key=os.getenv("GEMINI_API_KEY")
-)
+import os
+import streamlit as st
 
-MODEL = os.getenv("GEMINI_MODEL")
+from google import genai
+from dotenv import load_dotenv
+from google.genai import errors
+
+load_dotenv()
+
+api_key = os.getenv("GEMINI_API_KEY") or st.secrets["GEMINI_API_KEY"]
+
+MODEL = os.getenv("GEMINI_MODEL") or st.secrets["GEMINI_MODEL"]
+
+client = genai.Client(api_key=api_key)
 def stream_generator(gemini_response,interaction_info):
     for event in gemini_response:
       if event.event_type=="interaction.created":
